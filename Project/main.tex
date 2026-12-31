@@ -1,0 +1,172 @@
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{amsmath,amssymb,booktabs,graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\title[Edificio con TMD]{Oscilaciones acopladas y control de vibraciones\\en un edificio mediante un TMD}
+\subtitle{Proyecto de Mecánica II}
+\author{Nombre del estudiante}
+\institute{Universidad de Costa Rica\\Escuela de Física}
+\date{Noviembre de 2026}
+\begin{document}
+\begin{frame}\titlepage\end{frame}
+\begin{frame}{¿Qué estudiamos?}
+\begin{itemize}
+\item Representamos un edificio como masas unidas por resortes: un sistema de osciladores acoplados.
+\item Calculamos sus frecuencias y modos normales.
+\item Agregamos un amortiguador de masa sintonizada (TMD) en el techo.
+\item Comparamos la respuesta con y sin TMD ante una aceleración de base sintética.
+\item Finalmente, estudiamos cómo cambian las frecuencias al aumentar el número de pisos.
+\end{itemize}
+\end{frame}
+\begin{frame}{Modelo del edificio y del TMD}
+\begin{columns}[T]
+\column{0.48\textwidth}
+\begin{itemize}
+\item Tres pisos, cada uno con masa $m=2.0\times10^5$ kg.
+\item Rigidez entre pisos: $k=1.5\times10^8$ N/m.
+\item Amortiguamiento estructural modal: $2\%$.
+\item TMD de $m_d=30000$ kg, unido al techo.
+\item Se trabaja con desplazamientos relativos al suelo.
+\end{itemize}
+\column{0.50\textwidth}
+\centering\includegraphics[width=\linewidth,height=.68\textheight,keepaspectratio]{figuras/celda_03_1.png}
+\end{columns}
+\end{frame}
+\begin{frame}{Fundamento teórico: ecuaciones de Lagrange}
+\small
+\begin{align*}
+T&=\frac12\sum_{i=1}^{3}m_i\dot x_i^2,\\
+U&=\frac12 k_1x_1^2+\frac12k_2(x_2-x_1)^2+\frac12k_3(x_3-x_2)^2,\\
+L&=T-U.
+\end{align*}
+Al aplicar $\frac{d}{dt}(\partial L/\partial\dot x_i)-\partial L/\partial x_i=0$:
+\[\boxed{\mathbf M\ddot{\mathbf x}+\mathbf K\mathbf x=0}\]
+Con amortiguamiento y aceleración de base $a_g(t)$:
+\[\boxed{\mathbf M\ddot{\mathbf x}+\mathbf C\dot{\mathbf x}+\mathbf K\mathbf x=-\mathbf M\mathbf r\,a_g(t)}\]
+\end{frame}
+\begin{frame}{Modos normales del edificio}
+\begin{columns}
+\column{0.42\textwidth}
+\[\mathbf K\boldsymbol\phi_j=\omega_j^2\mathbf M\boldsymbol\phi_j\]
+\begin{block}{Frecuencias naturales}
+$f_1=1.94$ Hz\\$f_2=5.44$ Hz\\$f_3=7.85$ Hz
+\end{block}
+Los pisos se mueven conjuntamente en cada modo, con amplitudes relativas diferentes.
+\column{0.56\textwidth}
+\centering\includegraphics[width=\linewidth,height=.73\textheight,keepaspectratio]{figuras/celda_07_1.png}
+\end{columns}
+\end{frame}
+\begin{frame}{Simulación: respuesta con y sin TMD}
+\begin{columns}
+\column{0.60\textwidth}
+\centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{figuras/celda_15_1.png}
+\column{0.38\textwidth}
+\begin{itemize}
+\item Excitación artificial cercana al primer modo.
+\item El TMD se sintonizó inicialmente con $f_d=f_1$.
+\item Se compara el desplazamiento del techo y su aceleración absoluta.
+\end{itemize}
+\end{columns}
+\end{frame}
+\begin{frame}{Resultados de la simulación temporal}
+\small
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Indicador & Sin TMD & Con TMD\\\midrule
+Desplazamiento máximo (cm) & 42.41 & 5.81\\
+Desplazamiento RMS (cm) & 16.48 & 2.12\\
+Aceleración absoluta máxima (m/s$^2$) & 63.08 & 7.81\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{block}{Resultado principal}
+El desplazamiento máximo del techo disminuyó un \textbf{86.31\%} para la señal sintética estudiada.
+\end{block}
+El TMD alcanzó un recorrido relativo máximo de \textbf{21.77 cm} respecto al techo. Esa amplitud también debe considerarse.
+\end{frame}
+\begin{frame}{Respuesta en frecuencia}
+\begin{columns}
+\column{0.65\textwidth}
+\centering\includegraphics[width=\linewidth,height=.77\textheight,keepaspectratio]{figuras/celda_19_1.png}
+\column{0.33\textwidth}
+\small
+Para una excitación armónica, se calcula la amplitud estacionaria.
+\medskip
+El TMD cambia la forma de la respuesta cerca de la primera resonancia.
+\medskip
+Su efecto depende de la frecuencia de excitación.
+\end{columns}
+\end{frame}
+\begin{frame}{¿El TMD mejora la respuesta a cualquier frecuencia?}
+\centering\includegraphics[width=.86\linewidth,height=.74\textheight,keepaspectratio]{figuras/celda_20_1.png}
+\small Un valor positivo indica reducción de respuesta; uno negativo indica aumento. No hay una mejora uniforme para todas las frecuencias.
+\end{frame}
+\begin{frame}{Sintonización del TMD}
+\begin{columns}
+\column{0.64\textwidth}
+\centering\includegraphics[width=\linewidth,height=.77\textheight,keepaspectratio]{figuras/celda_22_1.png}
+\column{0.34\textwidth}
+\small
+Se varió la razón $f_d/f_1$.
+\medskip
+En la malla de 29 valores, la menor respuesta apareció en
+\[\boxed{f_d/f_1=0.975}\]
+Reducción: \textbf{86.53\%}.
+\medskip
+No es un óptimo universal: depende de la excitación y los parámetros.
+\end{columns}
+\end{frame}
+\begin{frame}{Edificios de diferentes alturas: selectividad frecuencial}
+\begin{columns}
+\column{0.51\textwidth}
+\centering\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{figuras/celda_28_1.png}
+\column{0.47\textwidth}
+\centering\includegraphics[width=\linewidth,height=.72\textheight,keepaspectratio]{figuras/celda_29_1.png}
+\end{columns}
+\footnotesize Izquierda: respuesta normalizada dentro de cada edificio. Derecha: desplazamiento real del techo (cm). La normalización por fila no permite comparar amplitudes absolutas entre edificios.
+\end{frame}
+\begin{frame}{Frecuencia fundamental y número de pisos}
+\begin{columns}
+\column{0.55\textwidth}
+\centering\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{figuras/celda_31_1.png}
+\column{0.43\textwidth}
+\small
+Para el edificio uniforme:
+\[f_1(n)=\frac{1}{\pi}\sqrt{\frac{k}{m}}\sin\left(\frac{\pi}{4n+2}\right)\]
+Para $n$ grande:
+\[\boxed{f_1(n)\propto n^{-1}}\]
+En el modelo: de \textbf{1.9398 Hz} (3 pisos) a \textbf{0.2245 Hz} (30 pisos).
+\end{columns}
+\end{frame}
+\begin{frame}{Limitaciones del modelo}
+\begin{itemize}
+\item Las masas y rigideces son iguales en todos los pisos; se trata de un edificio idealizado.
+\item La aceleración del suelo es sintética, no un registro de un terremoto real.
+\item La respuesta máxima del techo no equivale a daño estructural.
+\item Para una aplicación real habría que estudiar derivas entre pisos, desplazamiento disponible del TMD y parámetros estructurales más realistas.
+\end{itemize}
+\end{frame}
+\begin{frame}{Conclusiones}
+\begin{enumerate}
+\item Los modos normales permiten identificar las frecuencias relevantes del edificio.
+\item Para la excitación estudiada, el TMD redujo considerablemente la respuesta del techo, pero necesitó un recorrido propio importante.
+\item La efectividad del TMD depende de su sintonización y de la frecuencia de excitación.
+\item Al aumentar el número de pisos en el modelo uniforme, disminuye la frecuencia fundamental, aproximadamente como $1/n$.
+\end{enumerate}
+\end{frame}
+\begin{frame}{Referencias y preguntas}
+\small
+\begin{itemize}
+\item Thornton, S. T. y Marion, J. B. \emph{Classical Dynamics of Particles and Systems}.
+\item Chopra, A. K. \emph{Dynamics of Structures: Theory and Applications to Earthquake Engineering}.
+\item Referencias adicionales y detalles numéricos: notebook del proyecto (v05).
+\end{itemize}
+\vfill\centering\Large ¿Preguntas?
+\end{frame}
+\end{document}
